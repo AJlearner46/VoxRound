@@ -1,0 +1,24 @@
+[
+  {"id": "t1", "stage": "technical", "roles": ["backend", "fullstack"], "levels": ["junior", "mid", "senior"], "tags": ["rest", "sql"], "text": "How would you design a REST API for a service where clients frequently retry requests? Talk me through idempotency."},
+  {"id": "t2", "stage": "technical", "roles": ["backend", "fullstack", "data"], "levels": ["mid", "senior"], "tags": ["sql"], "text": "A query that was fast last month is now slow. How do you diagnose it, step by step?"},
+  {"id": "t3", "stage": "technical", "roles": ["backend", "fullstack"], "levels": ["mid", "senior"], "tags": ["redis", "system design"], "text": "Where would you add caching in a read-heavy system, and how do you keep the cache consistent?"},
+  {"id": "t4", "stage": "technical", "roles": ["backend", "fullstack"], "levels": ["senior"], "tags": ["system design", "microservices", "kafka"], "text": "Design a notification system that sends ten million messages a day. What are the failure modes?"},
+  {"id": "t5", "stage": "technical", "roles": ["backend", "fullstack", "ml"], "levels": ["junior", "mid"], "tags": ["python"], "text": "Explain how Python's asyncio event loop works, and when async makes a service slower rather than faster."},
+  {"id": "t6", "stage": "technical", "roles": ["backend", "devops", "fullstack"], "levels": ["mid", "senior"], "tags": ["docker", "kubernetes", "aws"], "text": "A container keeps getting killed in production. How do you find out why?"},
+  {"id": "t7", "stage": "technical", "roles": ["frontend", "fullstack"], "levels": ["junior", "mid"], "tags": ["react", "javascript"], "text": "A React component re-renders far too often. How do you find the cause and fix it?"},
+  {"id": "t8", "stage": "technical", "roles": ["frontend", "fullstack"], "levels": ["mid", "senior"], "tags": ["javascript", "typescript", "nextjs"], "text": "How would you improve the load time of a slow page that you have never seen before?"},
+  {"id": "t9", "stage": "technical", "roles": ["ml", "data", "ai"], "levels": ["junior", "mid", "senior"], "tags": ["machine learning"], "text": "Your model's offline metrics are great but online performance is poor. What do you check?"},
+  {"id": "t10", "stage": "technical", "roles": ["ml", "ai", "backend"], "levels": ["mid", "senior"], "tags": ["llm", "rag"], "text": "You are building a RAG system and users say answers are wrong. How do you find out whether retrieval or generation is at fault?"},
+  {"id": "t11", "stage": "technical", "roles": ["ml", "ai"], "levels": ["mid", "senior"], "tags": ["llm", "nlp"], "text": "How would you evaluate an LLM feature before launch when there is no labelled dataset?"},
+  {"id": "t12", "stage": "technical", "roles": ["data", "backend"], "levels": ["mid", "senior"], "tags": ["spark", "airflow", "sql"], "text": "A nightly pipeline sometimes produces duplicate rows. How do you make it safe to re-run?"},
+  {"id": "t13", "stage": "technical", "roles": ["devops", "backend"], "levels": ["mid", "senior"], "tags": ["ci/cd", "terraform"], "text": "How would you roll out a risky change to production with the ability to undo it in under a minute?"},
+  {"id": "t14", "stage": "technical", "roles": ["backend", "fullstack", "frontend", "ml", "data", "devops"], "levels": ["junior", "mid", "senior"], "tags": ["testing"], "text": "What makes a test suite trustworthy? Describe a bug your tests missed and why."},
+  {"id": "t15", "stage": "technical", "roles": ["backend", "fullstack", "frontend", "ml", "data", "devops"], "levels": ["junior"], "tags": ["git"], "text": "Walk me through how you would debug a bug that only appears in production."},
+
+  {"id": "b1", "stage": "behavioral", "roles": ["*"], "levels": ["*"], "tags": [], "text": "Tell me about a time you disagreed with a teammate on a technical decision. What did you do and how did it end?"},
+  {"id": "b2", "stage": "behavioral", "roles": ["*"], "levels": ["*"], "tags": [], "text": "Describe a project that failed or missed its deadline. What was your part in it?"},
+  {"id": "b3", "stage": "behavioral", "roles": ["*"], "levels": ["mid", "senior"], "tags": [], "text": "Tell me about a time you had to push back on a requirement. What was the outcome?"},
+  {"id": "b4", "stage": "behavioral", "roles": ["*"], "levels": ["*"], "tags": [], "text": "Give me an example of feedback that was hard to hear. What did you change afterwards?"},
+  {"id": "b5", "stage": "behavioral", "roles": ["*"], "levels": ["senior"], "tags": [], "text": "Tell me about a time you mentored someone or raised the bar for your team."},
+  {"id": "b6", "stage": "behavioral", "roles": ["*"], "levels": ["junior", "mid"], "tags": [], "text": "Tell me about something you learned quickly under pressure. How did you go about it?"}
+]

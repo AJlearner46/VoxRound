@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ───────────────────────────────────────────────────────────────
+   VoxRound design tokens (docs/MOCKLOOP_UI_REDESIGN.md, Part 2)
+   Dark theme only. Quiet · Precise · Alive.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* Base: layered graphite, never pure #000 for cards */
+  --bg:            #050506;
+  --bg-elevated:   #0B0B0D;
+  --surface:       #111114;
+  --surface-2:     #17171B;
+  --surface-3:     #1E1E23;
+
+  /* Lines */
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --highlight:     rgba(255, 255, 255, 0.06);
+
+  /* Text. --text-3 lifted from #71717A (4.1:1 on --bg, fails AA) to #85858F (5.4:1 on --surface). */
+  --text:          #EDEDEF;
+  --text-2:        #A1A1AA;
+  --text-3:        #85858F;
+
+  /* Silver */
+  --silver-from:   #FFFFFF;
+  --silver-to:     #8E8E96;
+
+  /* Accent: plum. Use sparingly: primary CTA, focus, active nav, progress */
+  --accent:        #6B4C8C;
+  --accent-hover:  #7B5A9E;
+  --accent-glow:   rgba(139, 92, 246, 0.35);
+  --ring:          #A184CC;   /* focus ring: lighter plum so it clears 3:1 on every surface */
+
+  /* Orb */
+  --orb-violet:    #8B5CF6;
+  --orb-teal:      #5EEAD4;
+  --orb-magenta:   #C026D3;
+
+  /* Semantic: muted, never neon */
+  --success:       #4ADE80;
+  --warning:       #FBBF24;
+  --danger:        #F87171;
+  --info:          #7DD3FC;
+
+  /* Radius */
+  --r-control: 10px;
+  --r-card:    16px;
+  --r-panel:   24px;
+
+}
+
+@theme inline {
+  /* Colors → bg-surface, text-fg-2, border-border-strong, ring-ring … */
+  --color-bg:            var(--bg);
+  --color-elevated:      var(--bg-elevated);
+  --color-surface:       var(--surface);
+  --color-surface-2:     var(--surface-2);
+  --color-surface-3:     var(--surface-3);
+  --color-border:        var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-highlight:     var(--highlight);
+  --color-fg:            var(--text);
+  --color-fg-2:          var(--text-2);
+  --color-fg-3:          var(--text-3);
+  --color-silver-from:   var(--silver-from);
+  --color-silver-to:     var(--silver-to);
+  --color-accent:        var(--accent);
+  --color-accent-hover:  var(--accent-hover);
+  --color-accent-glow:   var(--accent-glow);
+  --color-ring:          var(--ring);
+  --color-orb-violet:    var(--orb-violet);
+  --color-orb-teal:      var(--orb-teal);
+  --color-orb-magenta:   var(--orb-magenta);
+  --color-success:       var(--success);
+  --color-warning:       var(--warning);
+  --color-danger:        var(--danger);
+  --color-info:          var(--info);
+
+  /* Radius → rounded-control / rounded-card / rounded-panel */
+  --radius-control: var(--r-control);
+  --radius-card:    var(--r-card);
+  --radius-panel:   var(--r-panel);
+
+  /* Fonts (CSS variables injected by the `geist` package in app/layout.tsx) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale: 64/48 hero · 36 title · 24 section · 16 body · 14 UI · 12 caption */
+  --text-hero:        4rem;
+  --text-hero--line-height: 1.02;
+  --text-display:     3rem;
+  --text-display--line-height: 1.05;
+  --text-title:       2.25rem;
+  --text-title--line-height: 1.1;
+  --text-section:     1.5rem;
+  --text-section--line-height: 1.2;
+
+  /* Shadows: 1px borders + inner highlights over heavy drop shadows */
+  --shadow-glass:
+    inset 0 1px 0 var(--highlight),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-pop:
+    0 0 0 1px var(--border-strong),
+    inset 0 1px 0 var(--highlight),
+    0 20px 56px -12px rgba(0, 0, 0, 0.8);
+  --shadow-glow:
+    0 0 0 1px rgba(139, 92, 246, 0.28),
+    0 0 36px -6px var(--accent-glow);
+  --shadow-inset: inset 0 1px 0 var(--highlight);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion helpers */
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-drift:   drift 90s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-40px, -80px, 0); }
+}
+
+@layer base {
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: rgba(139, 92, 246, 0.35); color: #fff; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  * { border-color: var(--border); }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+
+  /* Dark, thin scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+}
+
+/* Silver gradient text: big headings only */
+@utility text-silver {
+  background: linear-gradient(180deg, var(--silver-from) 0%, var(--silver-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Glass surface */
+@utility glass {
+  background: rgba(17, 17, 20, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Tabular numbers: anywhere numbers change */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Graphite shimmer for skeletons */
+@utility shimmer {
+  background-image: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 40%, var(--surface-2) 80%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

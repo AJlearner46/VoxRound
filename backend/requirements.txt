@@ -1,0 +1,8 @@
+pipecat-ai[webrtc,groq,silero,runner,kokoro,whisper]==1.17.0
+langgraph>=1.2
+fastapi
+uvicorn
+pydantic-settings
+openai
+pypdf
+python-multipart
