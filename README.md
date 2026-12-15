@@ -4,7 +4,7 @@ Pick a role + level, add your resume and a job description, and talk to an AI in
 (intro → resume deep-dive → technical → behavioral → wrap-up). Afterwards you get a rubric-scored
 report, speaking analytics (pace, fillers, pauses, talk ratio), per-question feedback and stronger answers.
 
-**Stack (free-tier / local):** Pipecat (SmallWebRTC, Silero VAD, Smart Turn v3) · LangGraph ·
+**Stack:** Pipecat (SmallWebRTC, Silero VAD, Smart Turn v3) · LangGraph ·
 Groq / Gemini / Ollama (LLM) · Groq Whisper / faster-whisper (STT) · Kokoro (TTS) · FastAPI · SQLite ·
 Next.js 16 + Tailwind v4 + Radix + Framer Motion.
 
@@ -48,8 +48,4 @@ cd frontend && npx tsc --noEmit && npx eslint . && npm run build
 `/app/history` · `/app/credits` · `/app/settings/:tab` · `/share/:token` (public read-only report).
 `/dev/ui` (design-system gallery) exists in development only.
 
-## Docs
-- [docs/API.md](docs/API.md): endpoints, auth model, env vars, report shape, live-call events
-- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md): design brief + tokens
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): pipeline, latency budget, failure handling, roadmap
-- [docs/AGENTS.md](docs/AGENTS.md): context for coding agents / new contributors
+
